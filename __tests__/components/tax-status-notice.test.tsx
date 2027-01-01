@@ -47,8 +47,29 @@ describe('tax-status notice', () => {
     expect(taxStatusNotice()).toBeNull()
   })
 
-  it('this site tells donors its application is pending with the IRS', () => {
-    expect(siteConfig.taxStatusLabel).toBe('')
-    expect(taxStatusNotice()).toMatch(/501\(c\)\(3\).*pending with the IRS/)
+  it('tells donors the recognised status beside the Donate button once it is held', () => {
+    asCharitySite({ taxStatusLabel: 'a 501(c)(3) nonprofit organization', taxStatusNotice: NOTICE })
+    render(<Donate />)
+    expect(
+      screen.getByText(
+        'Riverbend Test Pantry is a 501(c)(3) nonprofit organization. Donations are tax-deductible to the extent allowed by law.'
+      )
+    ).toBeInTheDocument()
+  })
+
+  // The IRS determination letter arrived in December 2026: the site must claim
+  // the status and carry no trace of the pending notice.
+  it('this site states its 501(c)(3) status and no longer says pending', () => {
+    expect(siteConfig.taxStatusLabel).toBe('a 501(c)(3) nonprofit organization')
+    expect(siteConfig.nonprofitStatus).toBe('https://schema.org/Nonprofit501c3')
+    expect(taxStatusNotice()).toBeNull()
+    for (const ui of [<Donate key="d" />, <DonationPolicy key="p" />, <Footer key="f" />]) {
+      const { container, unmount } = render(ui)
+      expect(container.textContent).not.toMatch(/pending/i)
+      unmount()
+    }
+    const { container } = render(<DonationPolicy />)
+    expect(container.textContent).toMatch(/is a qualified 501\(c\)\(3\) nonprofit organization/)
+    expect(container.textContent).toMatch(/tax-deductible to the full extent allowed by law/)
   })
 })

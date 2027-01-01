@@ -283,6 +283,7 @@ export const siteConfig: SiteConfig = {
   ],
   ein: '43-2582519',
   foundingDate: '2026',
+  nonprofitStatus: 'https://schema.org/Nonprofit501c3',
   alternateNames: ['HDGM'],
   phone: { display: '(508) 851-9183', tel: '5088519183' },
   // City and state only: the charity publishes no street address.
@@ -303,12 +304,11 @@ export const siteConfig: SiteConfig = {
     legalContactEmail: 'clarkemoyer@freeforcharity.org',
     cookieContactEmail: 'clarkemoyer@freeforcharity.org',
   },
-  // Empty on purpose: the organization has not yet received IRS 501(c)(3)
-  // recognition, and any label here makes the donation policy state that
-  // donations are tax-deductible. Set it once the determination letter arrives.
-  taxStatusLabel: '',
-  taxStatusNotice:
-    "Hephzibah Delight Global Mission's application for 501(c)(3) tax-exempt status is pending with the IRS.",
+  // The IRS determination letter (Letter 947, dated December 16, 2026)
+  // recognises the organization as exempt under section 501(c)(3), a public
+  // charity under 170(b)(1)(A)(vi), effective October 5, 2026, with deductible
+  // contributions. This label makes the footer and the donation policy say so.
+  taxStatusLabel: 'a 501(c)(3) nonprofit organization',
   sections: {
     showEndowment: true,
     showPrograms: true,
