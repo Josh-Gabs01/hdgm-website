@@ -50,6 +50,7 @@ export default function DonationPolicy() {
   const taxExempt = siteConfig.taxStatusLabel.trim() !== ''
   const phone = publishedPhone()
   const statusNotice = taxStatusNotice()
+  const exemptSince = siteConfig.taxExemptSince?.trim()
   // The EIN clause: the EIN itself, the pending placeholder while the charity
   // has not supplied it, or nothing when it has none (see PendingField).
   const ein = siteConfig.ein.trim()
@@ -75,8 +76,10 @@ export default function DonationPolicy() {
           {taxExempt ? (
             <p>
               {name} is a qualified 501(c)(3) nonprofit organization{einClause}. Donations are
-              tax-deductible to the full extent allowed by law. Please consult your own tax advisor
-              about how the law applies to your gift.
+              tax-deductible to the full extent allowed by law.
+              {exemptSince &&
+                ` The IRS recognizes this status as effective ${exemptSince}, so donations made on or after that date are deductible.`}{' '}
+              Please consult your own tax advisor about how the law applies to your gift.
             </p>
           ) : (
             <>
