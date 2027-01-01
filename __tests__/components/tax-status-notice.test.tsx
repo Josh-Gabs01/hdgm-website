@@ -71,5 +71,27 @@ describe('tax-status notice', () => {
     const { container } = render(<DonationPolicy />)
     expect(container.textContent).toMatch(/is a qualified 501\(c\)\(3\) nonprofit organization/)
     expect(container.textContent).toMatch(/tax-deductible to the full extent allowed by law/)
+    expect(container.textContent).toMatch(
+      /effective October 5, 2026, so donations made on or after that date are deductible\./
+    )
+  })
+
+  it('says since when donations are deductible only when the date is configured', () => {
+    asCharitySite({ taxStatusLabel: 'a US 501c3 Non Profit', taxExemptSince: 'March 1, 2020' })
+    const dated = render(<DonationPolicy />)
+    expect(dated.container.textContent).toMatch(
+      /allowed by law\. The IRS recognizes this status as effective March 1, 2020, so donations made on or after that date are deductible\. Please consult/
+    )
+    dated.unmount()
+    asCharitySite({ taxStatusLabel: 'a US 501c3 Non Profit', taxExemptSince: '' })
+    const undated = render(<DonationPolicy />)
+    expect(undated.container.textContent).not.toMatch(/on or after/)
+    expect(undated.container.textContent).toMatch(/allowed by law\. Please consult/)
+  })
+
+  it('never dates an exemption the organization does not hold', () => {
+    asCharitySite({ taxStatusLabel: '', taxExemptSince: 'March 1, 2020' })
+    const { container } = render(<DonationPolicy />)
+    expect(container.textContent).not.toMatch(/on or after/)
   })
 })

@@ -190,6 +190,13 @@ export type SiteConfig = {
    */
   taxStatusNotice?: string
   /**
+   * The effective date of the organization's tax exemption, as the IRS
+   * determination letter gives it, written out for display (e.g.
+   * 'October 5, 2026'). When set alongside `taxStatusLabel`, the donation
+   * policy tells donors that gifts made on or after it are deductible.
+   */
+  taxExemptSince?: string
+  /**
    * Visibility flags for home-page sections whose default content is
    * FFC-specific marketing rather than per-charity data. A rebranded fork sets
    * these false so the section self-hides instead of showing FFC placeholders.
@@ -309,6 +316,7 @@ export const siteConfig: SiteConfig = {
   // charity under 170(b)(1)(A)(vi), effective October 5, 2026, with deductible
   // contributions. This label makes the footer and the donation policy say so.
   taxStatusLabel: 'a 501(c)(3) nonprofit organization',
+  taxExemptSince: 'October 5, 2026',
   sections: {
     showEndowment: true,
     showPrograms: true,
