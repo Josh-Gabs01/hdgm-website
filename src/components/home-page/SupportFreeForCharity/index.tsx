@@ -36,7 +36,14 @@ const Index = () => {
   // no contact email (e.g. both pending) there is no link to offer at all.
   const hasDonateLink = /^https:/i.test(donateLink) || siteConfig.contactEmail.trim() !== ''
   const donationPending = isPending('donationUrl')
-  const statusNotice = taxStatusNotice()
+  // What a donor should know about the organization's tax status: the notice
+  // while recognition is not yet held, and the recognised status once it is.
+  const taxStatusLabel = siteConfig.taxStatusLabel.trim()
+  const statusNotice =
+    taxStatusNotice() ??
+    (taxStatusLabel
+      ? `${siteConfig.name} is ${taxStatusLabel}. Donations are tax-deductible to the extent allowed by law.`
+      : null)
   const donationFormProps: ExtendedIframeProps = {
     title: 'Donation form powered by Zeffy',
     style: donationFormStyle,
@@ -109,7 +116,7 @@ const Index = () => {
             {!embedUrl && donationPending && (
               <PendingNote className="text-center text-[18px] text-gray-700 lato-font" />
             )}
-            {/* Where the organization's tax-exempt status stands, for donors. */}
+            {/* The organization's tax-exempt status, for donors. */}
             {statusNotice && (
               <p className="max-w-[500px] text-center text-[18px] font-[700] text-gray-800 lato-font">
                 {statusNotice}

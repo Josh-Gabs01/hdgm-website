@@ -6,7 +6,7 @@
   "organization": {
     "name": "Hephzibah Delight Global Mission",
     "ein": "43-2582519",
-    "nonprofitStatus": null
+    "nonprofitStatus": "https://schema.org/Nonprofit501c3"
   },
   "supportedBy": {
     "name": "Free For Charity",
